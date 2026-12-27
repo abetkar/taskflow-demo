@@ -30,6 +30,82 @@
   color: var(--f7-text-color-secondary, #64748b);
 }
 
+.welcome-block {
+  margin-bottom: 20px;
+}
+
+.welcome-block h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.welcome-block p {
+  margin: 0;
+  color: var(--f7-text-color-secondary, #64748b);
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  border-radius: var(--taskflow-radius);
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  color: #1d4ed8;
+}
+
+.summary-label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.summary-value {
+  margin-top: 6px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.summary-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.12);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.section-header span {
+  font-size: 12px;
+  color: var(--f7-text-color-secondary, #64748b);
+}
+
+.about-button {
+  margin-top: 24px;
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -144,6 +220,76 @@
   font-size: 13px;
   line-height: 1.5;
   color: #64748b;
+}
+
+.task-card {
+  padding: 16px 18px;
+  border-bottom: 1px solid #e5e7eb;
+  background: var(--f7-card-bg-color, #fff);
+}
+
+.task-card:last-child {
+  border-bottom: none;
+}
+
+.task-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.task-card__status,
+.task-card__priority {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-todo {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.status-progress {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.status-done {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.priority-low {
+  background: #f8fafc;
+  color: #334155;
+}
+
+.priority-medium {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.priority-high {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.task-card__title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.task-card__description {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.5;
 }
 
 .info-card {

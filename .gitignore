@@ -29,3 +29,7 @@ dev-dist
 !.env.example
 .dev.vars*
 .wrangler/
+node_modules/
+.env.local
+.dev.vars
+dist/
