@@ -16,3 +16,10 @@ Frontend: Vue 3, Framework7, PWA. Server: Cloudflare Worker and D1.
 5. With the local Worker running, run node test-d1.cjs from taskflow-api/. For a production build of the frontend, run npm run build from the root.
 
 The source is intended for local testing. Do not deploy the API before access control is implemented. Local D1 data, credentials and runtime files are not included.
+
+
+## TaskFlow — автентифікація та авторизація (КП 2/14)
+
+Практична №11 продовжує попередню гілку. Назва TaskFlow, PWA та старі сторінки збережені. Для локального запуску відкрийте taskflow-api, збережіть власний D1 database_id у локальній конфігурації, зробіть резервну копію даних, виконайте npm install, npx wrangler d1 migrations apply DB --local та npx wrangler dev --port 8787. У корені frontend виконайте npm install та npm run dev; відкрийте http://localhost:5173. Тільки навчальні акаунти; не використовуйте справжні паролі.
+
+Перевірка: node test-auth.cjs у каталозі Worker та npm run build у корені. Синхронізація IndexedDB і production deployment не входять до роботи. Не комітьте локальну D1 або файли секретів.

@@ -1,47 +1,31 @@
+<script setup>
+import { onMounted, onUnmounted, ref } from 'vue';
+import { useAuthStore } from './stores/auth.js';
+import AuthPage from './pages/AuthPage.vue';
+import SecureWorkspace from './pages/SecureWorkspace.vue';
+
+const auth = useAuthStore();
+const error = ref('');
+const unauthorized = () => auth.reset('Сесію завершено. Увійдіть повторно.');
+
+onMounted(async () => {
+  window.addEventListener('taskflow:unauthorized', unauthorized);
+  try { await auth.restore(); }
+  catch { error.value = 'Немає зв’язку із сервером'; }
+});
+onUnmounted(() => window.removeEventListener('taskflow:unauthorized', unauthorized));
+</script>
+
 <template>
-  <f7-app v-bind="f7params">
-    <f7-view main url="/" class="safe-areas" />
+  <f7-app name="TaskFlow" id="com.taskflow.app" theme="auto">
+    <f7-view main>
+      <f7-page>
+        <f7-navbar title="TaskFlow" />
+        <f7-block v-if="!auth.ready">Перевірка сесії…</f7-block>
+        <f7-block v-else-if="error" role="alert">{{ error }}. Оновіть сторінку після відновлення мережі.</f7-block>
+        <SecureWorkspace v-else-if="auth.authenticated" :key="auth.user.id" />
+        <AuthPage v-else />
+      </f7-page>
+    </f7-view>
   </f7-app>
 </template>
-
-<script setup>
-import { onBeforeUnmount } from 'vue';
-import { f7, f7ready } from 'framework7-vue';
-import routes from './routes.js';
-
-const f7params = {
-  name: 'TaskFlow',
-  id: 'com.taskflow.app',
-  theme: 'auto',
-  routes,
-};
-
-function removeFocus() {
-  const element = document.activeElement;
-
-  if (element instanceof HTMLElement && element.closest('.page')) {
-    element.blur();
-  }
-}
-
-function focusHeading(page) {
-  const heading = page.el.querySelector('h1');
-
-  if (heading) {
-    heading.setAttribute('tabindex', '-1');
-    heading.focus({ preventScroll: true });
-  }
-}
-
-f7ready(() => {
-  f7.on('routeChange', removeFocus);
-  f7.on('pageAfterIn', focusHeading);
-});
-
-onBeforeUnmount(() => {
-  if (f7) {
-    f7.off('routeChange', removeFocus);
-    f7.off('pageAfterIn', focusHeading);
-  }
-});
-</script>
