@@ -1,14 +1,24 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "taskflow-api",
+  "name": "taskflow-s44-14-12",
   "main": "src/index.js",
   "compatibility_date": "2025-11-08",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "taskflow-db",
-      "database_id": "YOUR-DATABASE-UUID"
+      "database_id": "f26d40d9-ed1f-4ef3-bd16-be8315ef5e50"
     }
-  ]
+  ],
+  "assets": {
+    "directory": "../dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api",
+      "/api/*"
+    ]
+  }
 }
