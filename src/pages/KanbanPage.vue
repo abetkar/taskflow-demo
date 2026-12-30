@@ -2,11 +2,13 @@
 import {ref,computed,onMounted,onUnmounted} from 'vue';
 import {readBoard,enqueue,discard} from '../services/boardDb.js';
 import {syncBoard} from '../services/syncBoard.js';
+import {isStatusConflict} from '../services/statusConflict.js';
 import {session} from '../services/secureApi.js';
 const props=defineProps({owner:{type:String,required:true}});
 const cards=ref([]),pending=ref([]),online=ref(navigator.onLine),busy=ref(false),error=ref('');
 const labels={todo:'Нові',in_progress:'У роботі',done:'Виконано'};
 const problems=computed(()=>pending.value.filter(x=>x.issue));
+const conflictCount=computed(()=>pending.value.filter(isStatusConflict).length);
 const visible=computed(()=>cards.value.map(card=>{
  const edit=pending.value.find(x=>x.taskId===card.id&&!x.issue);
  return edit?{...card,status:edit.status,waiting:true}:card;
@@ -32,9 +34,9 @@ onUnmounted(()=>{window.removeEventListener('online',network);window.removeEvent
 </script>
 <template>
  <div class="board">
-   <header><h2>Kanban-дошка TaskFlow</h2><div class="tools"><span :class="online?'online':'offline'">{{online?'Онлайн':'Офлайн'}}</span><b>Черга: {{pending.length}}</b><button class="button button-fill" :disabled="busy||!online" @click="synchronize">Синхронізувати</button></div></header>
+   <header><h2>Kanban-дошка TaskFlow</h2><div class="tools"><span :class="online?'online':'offline'">{{online?'Онлайн':'Офлайн'}}</span><b>Черга: {{pending.length}}</b><b>Конфлікти: {{conflictCount}}</b><button class="button button-fill" :disabled="busy||!online" @click="synchronize">Синхронізувати</button></div></header>
    <div v-if="error" class="problem">{{error}}</div>
-   <div class="problem" v-for="edit in problems" :key="edit.opId"><b>{{edit.title}} — {{edit.issue}}</b><p>Ваш вибір: {{labels[edit.status]}} · версія {{edit.version}}</p><button class="button" @click="resolve(edit)">{{edit.issue.startsWith('Статус')?'Прийняти стан сервера':'Прибрати намір'}}</button></div>
+   <div class="problem" v-for="edit in problems" :key="edit.opId"><b>{{edit.title}} — {{edit.issue}}</b><p>Ваш вибір: {{labels[edit.status]}} · версія {{edit.version}}</p><button class="button" @click="resolve(edit)">{{isStatusConflict(edit)?'Прийняти стан сервера':'Прибрати намір'}}</button></div>
    <p v-if="!visible.length">Немає карток.</p>
    <div class="columns"><section v-for="(label,status) in labels" :key="status"><h3>{{label}} · {{visible.filter(c=>c.status===status).length}}</h3><article v-for="card in visible.filter(c=>c.status===status)" :key="card.id"><b>{{card.title}}</b><p>Версія: {{card.status_version}} <span v-if="card.waiting" class="offline">Очікує</span></p><label>Статус<select :value="card.status" :disabled="busy||locked(card.id)" @change="move(card,$event)"><option v-for="(name,value) in labels" :value="value" :key="value">{{name}}</option></select></label></article></section></div>
  </div>
